@@ -1,0 +1,31 @@
+{
+  "ASSETS": {
+    "PAGE_TITLE": "Please Choose Assets",
+    "MANAGEMENT_TITLE": "Asset Management",
+    "TYPE_SELECTION": {
+      "LAPTOP": "Laptop",
+      "CHARGER": "Charger",
+      "POWER_STRIP": "Power Strip",
+      "HEADPHONE": "Headphone"
+    },
+    "SELECTED_TYPE": "Selected Type",
+    "TABLE": {
+      "CODE": "Code",
+      "LATIN_NAME": "Latin Name",
+      "LOCAL_NAME": "Local Name",
+      "RECEIVED_DATE": "Received Date",
+      "SERIAL": "Serial",
+      "COUNT": "Count",
+      "ACTIVE": "Active",
+      "ACTIONS": "Actions",
+      "NO_DATA": "No Data"
+    },
+    "BUTTONS": {
+      "ADD": "Add",
+      "SAVE": "Save",
+      "EDIT": "Edit",
+      "DELETE": "Delete"
+    },
+    "SAVED_DATA": "Saved Data"
+  }
+}

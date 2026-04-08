@@ -1,0 +1,259 @@
+/* Container Full Width */
+.container {
+  width: 100vw;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #f0f0f4;
+  border-radius: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  box-shadow: none;
+  color: #ffffff;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Section Title */
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 25px;
+  color: #0400ff;
+}
+
+/* Cards (Type Selection) */
+.cards {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.card {
+  flex: 1;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #ffffff;
+  border: 2px solid transparent;
+  text-align: center;
+  font-weight: bold;
+  padding: 20px;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.card:nth-child(1) {
+  background: #007bff;
+}
+
+.card:nth-child(2) {
+  background: #ffffff;
+}
+
+.card:nth-child(3) {
+  background: #ffc107;
+  color: #ffffff;
+}
+
+.card:nth-child(4) {
+  background: #6f42c1;
+}
+
+
+.card:hover {
+  transform: translateY(-5px) scale(1.03);
+  filter: brightness(1.15);
+  box-shadow: 0 5px 15px rgb(255, 255, 255);
+}
+
+.border-primary {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+/* Table Wrapper */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead {
+  background: #ffffff;
+  color: #ffd700;
+}
+
+/* .table th, */
+
+.table th{
+  text-align: center;
+  padding: 12px;
+  border: 1px solid #e9dcdc;
+  color: #fffefe;
+  font-weight: 600;
+    background: #5a0606;
+}
+.table td {
+  text-align: center;
+  padding: 10px;
+  border: 1px solid #9f7777;
+  color: #3f0404;
+  font-weight: 500;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  transition: 0.2s;
+  background-color: #e3dede;
+  color: #010000;
+}
+
+input:focus {
+  border-color: #35301c;
+  outline: none;
+  box-shadow: 0 0 5px #ffd70066;
+}
+
+/* Checkbox */
+input[type="checkbox"] {
+  transform: scale(1.3);
+  cursor: pointer;
+}
+
+/* Buttons */
+button {
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-success {
+  background: #28a745;
+  color: white;
+  border-radius: 8px;
+  padding: 10px 20px;
+}
+
+.btn-success:hover {
+  background: #218838;
+  transform: scale(1.05);
+}
+
+.btn-primary {
+  background: #007bff;
+  color: white;
+  border-radius: 8px;
+  padding: 10px 20px;
+}
+
+.btn-primary:hover {
+  background: #0056b3;
+  transform: scale(1.05);
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+  border-radius: 8px;
+}
+
+.btn-warning {
+  background: #ffc107;
+  color: rgb(255, 255, 255);
+  border-radius: 8px;
+}
+/* src/app/components/exit-survey/exit-survey.component.css */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.75);
+  z-index: 1050;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner-container {
+  background: rgba(255, 255, 255, 0.0);
+  padding: 12px 18px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+
+.small {
+  font-size: 0.85rem;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+}
+
+.spinner-container {
+  position: relative;
+  text-align: center;
+}
+
+.loader-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+}
+
+.spinner-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  margin-top: -60px;
+  margin-left: -60px;
+  border: 8px solid #007bff;
+  border-top: 8px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  z-index: 1;
+}
+
+h5 {
+  margin-top: 20px;
+  color: #333;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,24 @@
+<!-- @if (loader.isLoading | async )
+{
+<div id="loader-wrapper">
+  <div id="loader">
+  </div>
+  <div class="logo_load">
+    <img src="assets/tryloading.png" alt="Loading" class="loader-img" />
+    <h5 style="text-align:center; margin-top: 60px;" data-i18n="Loading">
+      Loading....
+    </h5>
+  </div>
+</div>
+} -->
+<div *ngIf="loader.isLoading | async" id="loader-wrapper">
+  <div id="loader"></div>
+  <div class="logo_load">
+    <!-- <img src="assets/tryloading.png" alt="Loading" class="loader-img" /> -->
+    <img src="assets/tryloading.png" class="loader-img" />
+
+    <h5 style="text-align:center; margin-top: 60px;" data-i18n="Loading">
+      Loading....
+    </h5>
+  </div>
+</div>

@@ -1,0 +1,240 @@
+<div class="container">
+
+  <!-- Page Title -->
+  <div class="page-title">
+    {{ 'ASSETS.PAGE_TITLE' | translate }}
+  </div>
+
+  <div class="card p-3 mb-4 shadow-sm">
+    <h5 class="mb-3 text-white">
+      <i class="fa-solid fa-layer-group me-2"></i>
+      {{ 'ASSETS.MANAGEMENT_TITLE' | translate }}
+    </h5>
+
+    <!-- Type Selection -->
+    <div class="row g-3 mb-3">
+      <div class="col-md-3">
+        <div class="card p-3 text-center" (click)="selectType(1)" [ngClass]="{'border-primary': selectedType==1}">
+          {{ 'ASSETS.TYPE_SELECTION.LAPTOP' | translate }}
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3 text-center" (click)="selectType(2)" [ngClass]="{'border-primary': selectedType==2}">
+          {{ 'ASSETS.TYPE_SELECTION.CHARGER' | translate }}
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3 text-center" (click)="selectType(3)" [ngClass]="{'border-primary': selectedType==3}">
+          {{ 'ASSETS.TYPE_SELECTION.POWER_STRIP' | translate }}
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3 text-center" (click)="selectType(4)" [ngClass]="{'border-primary': selectedType==4}">
+          {{ 'ASSETS.TYPE_SELECTION.HEADPHONE' | translate }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Form & Table -->
+    <div *ngIf="selectedType">
+      <h5 class="mb-3">{{ 'ASSETS.SELECTED_TYPE' | translate }}: {{ getTypeName() }}</h5>
+
+      <div class="table-wrapper">
+        <table class="table table-bordered table-striped table-hover align-middle mb-0 text-center">
+          <thead class="table-dark">
+            <tr>
+              <!-- Columns dynamically based on type -->
+              <th *ngIf="selectedType==1">{{ 'ASSETS.TABLE.CODE' | translate }}</th>
+              <th *ngIf="selectedType==1">{{ 'ASSETS.TABLE.LATIN_NAME' | translate }}</th>
+              <th *ngIf="selectedType==1">{{ 'ASSETS.TABLE.LOCAL_NAME' | translate }}</th>
+              <th *ngIf="selectedType==1">{{ 'ASSETS.TABLE.RECEIVED_DATE' | translate }}</th>
+              <th *ngIf="selectedType==1">{{ 'ASSETS.TABLE.SERIAL' | translate }}</th>
+              <th *ngIf="selectedType==1">{{ 'ASSETS.TABLE.ACTIVE' | translate }}</th>
+
+              <th *ngIf="selectedType==2">{{ 'ASSETS.TABLE.CODE' | translate }}</th>
+              <th *ngIf="selectedType==2">{{ 'ASSETS.TABLE.LATIN_NAME' | translate }}</th>
+              <th *ngIf="selectedType==2">{{ 'ASSETS.TABLE.LOCAL_NAME' | translate }}</th>
+              <th *ngIf="selectedType==2">{{ 'ASSETS.TABLE.RECEIVED_DATE' | translate }}</th>
+              <th *ngIf="selectedType==2">{{ 'ASSETS.TABLE.ACTIVE' | translate }}</th>
+
+              <th *ngIf="selectedType==3">{{ 'ASSETS.TABLE.CODE' | translate }}</th>
+              <th *ngIf="selectedType==3">{{ 'ASSETS.TABLE.LATIN_NAME' | translate }}</th>
+              <th *ngIf="selectedType==3">{{ 'ASSETS.TABLE.LOCAL_NAME' | translate }}</th>
+              <th *ngIf="selectedType==3">{{ 'ASSETS.TABLE.COUNT' | translate }}</th>
+              <th *ngIf="selectedType==3">{{ 'ASSETS.TABLE.RECEIVED_DATE' | translate }}</th>
+              <th *ngIf="selectedType==3">{{ 'ASSETS.TABLE.ACTIVE' | translate }}</th>
+
+              <th *ngIf="selectedType==4">{{ 'ASSETS.TABLE.CODE' | translate }}</th>
+              <th *ngIf="selectedType==4">{{ 'ASSETS.TABLE.LATIN_NAME' | translate }}</th>
+              <th *ngIf="selectedType==4">{{ 'ASSETS.TABLE.LOCAL_NAME' | translate }}</th>
+              <th *ngIf="selectedType==4">{{ 'ASSETS.TABLE.RECEIVED_DATE' | translate }}</th>
+              <th *ngIf="selectedType==4">{{ 'ASSETS.TABLE.ACTIVE' | translate }}</th>
+
+              <th>{{ 'ASSETS.TABLE.ACTIONS' | translate }}</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let item of assets; let i = index">
+              <!-- Laptop -->
+              <td *ngIf="selectedType==1"><input type="number" class="form-control" [(ngModel)]="item.LaptopCode"
+                  required></td>
+              <td *ngIf="selectedType==1"><input type="text" class="form-control"
+                  [(ngModel)]="item.LaptopModel_LatinName" required></td>
+              <td *ngIf="selectedType==1"><input type="text" class="form-control"
+                  [(ngModel)]="item.LaptopModel_LocalName" required></td>
+              <td *ngIf="selectedType==1"><input type="date" class="form-control" [(ngModel)]="item.ReceivedDate"
+                  required></td>
+              <td *ngIf="selectedType==1"><input type="text" class="form-control" [(ngModel)]="item.SerialNumber"
+                  required></td>
+              <td *ngIf="selectedType==1"><input type="checkbox" [(ngModel)]="item.IsActive"></td>
+
+              <!-- Charger -->
+              <td *ngIf="selectedType==2"><input type="number" class="form-control" [(ngModel)]="item.ChargerCode"></td>
+              <td *ngIf="selectedType==2"><input type="text" class="form-control"
+                  [(ngModel)]="item.ChargerType_LatinName"></td>
+              <td *ngIf="selectedType==2"><input type="text" class="form-control"
+                  [(ngModel)]="item.ChargerType_LocalName"></td>
+              <td *ngIf="selectedType==2"><input type="date" class="form-control" [(ngModel)]="item.ReceivedDate"></td>
+              <td *ngIf="selectedType==2"><input type="checkbox" [(ngModel)]="item.IsActive"></td>
+
+              <!-- Power Strip -->
+              <td *ngIf="selectedType==3"><input type="number" class="form-control" [(ngModel)]="item.PowerStripCode">
+              </td>
+              <td *ngIf="selectedType==3"><input type="text" class="form-control"
+                  [(ngModel)]="item.PowerStripType_LatinName"></td>
+              <td *ngIf="selectedType==3"><input type="text" class="form-control"
+                  [(ngModel)]="item.PowerStripType_LocalName"></td>
+              <td *ngIf="selectedType==3"><input type="number" class="form-control" [(ngModel)]="item.PowerStrip_Count">
+              </td>
+              <td *ngIf="selectedType==3"><input type="date" class="form-control" [(ngModel)]="item.ReceivedDate"></td>
+              <td *ngIf="selectedType==3"><input type="checkbox" [(ngModel)]="item.IsActive"></td>
+
+              <!-- Headphone -->
+              <td *ngIf="selectedType==4"><input type="number" class="form-control" [(ngModel)]="item.HeadPhoneCode">
+              </td>
+              <td *ngIf="selectedType==4"><input type="text" class="form-control"
+                  [(ngModel)]="item.HeadphoneType_LatinName"></td>
+              <td *ngIf="selectedType==4"><input type="text" class="form-control"
+                  [(ngModel)]="item.HeadphoneType_LocalName"></td>
+              <td *ngIf="selectedType==4"><input type="date" class="form-control" [(ngModel)]="item.ReceivedDate"></td>
+              <td *ngIf="selectedType==4"><input type="checkbox" [(ngModel)]="item.IsActive"></td>
+
+              <!-- Actions -->
+              <td>
+              
+
+                <button class="btn btn-sm btn-danger" (click)="removeRow(i)">
+                  <i class="fa fa-trash">{{ 'ASSETS.BUTTONS.DELETE' | translate }}</i>
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="assets.length === 0">
+              <td [attr.colspan]="selectedType == 1 ? 6 : selectedType == 2 ? 5 : selectedType == 3 ? 6 : 6"
+                class="text-center text-muted py-4">
+                {{ 'ASSETS.TABLE.NO_DATA' | translate }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Form Buttons -->
+      <div class="mt-3 text-end">
+        <button class="btn btn-success me-2 px-4" (click)="addRow()">
+          <i class="fa-solid fa-plus me-1"></i> {{ 'ASSETS.BUTTONS.ADD' | translate }}
+        </button>
+
+        <button class="btn btn-primary px-4" (click)="saveAll()">
+          <i class="fa-solid fa-floppy-disk me-1"></i> {{ 'ASSETS.BUTTONS.SAVE' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Display Saved Assets -->
+  <div class="saved-section" *ngIf="savedAssets.length > 0">
+    <h5 class="mb-3 text-success">{{ 'ASSETS.SAVED_DATA' | translate }} - {{ getTypeName() }}</h5>
+
+    <div class="table-wrapper">
+      <table class="table table-bordered table-striped table-hover align-middle mb-0 text-center">
+        <thead class="table-dark">
+          <tr>
+            <th *ngIf="selectedType==1">{{ 'ASSETS.TABLE.CODE' | translate }}</th>
+            <th *ngIf="selectedType==1">{{ 'ASSETS.TABLE.LATIN_NAME' | translate }}</th>
+            <th *ngIf="selectedType==1">{{ 'ASSETS.TABLE.LOCAL_NAME' | translate }}</th>
+            <th *ngIf="selectedType==1">{{ 'ASSETS.TABLE.RECEIVED_DATE' | translate }}</th>
+            <th *ngIf="selectedType==1">{{ 'ASSETS.TABLE.SERIAL' | translate }}</th>
+            <th *ngIf="selectedType==1">{{ 'ASSETS.TABLE.ACTIVE' | translate }}</th>
+
+            <th *ngIf="selectedType==2">{{ 'ASSETS.TABLE.CODE' | translate }}</th>
+            <th *ngIf="selectedType==2">{{ 'ASSETS.TABLE.LATIN_NAME' | translate }}</th>
+            <th *ngIf="selectedType==2">{{ 'ASSETS.TABLE.LOCAL_NAME' | translate }}</th>
+            <th *ngIf="selectedType==2">{{ 'ASSETS.TABLE.RECEIVED_DATE' | translate }}</th>
+            <th *ngIf="selectedType==2">{{ 'ASSETS.TABLE.ACTIVE' | translate }}</th>
+
+            <th *ngIf="selectedType==3">{{ 'ASSETS.TABLE.CODE' | translate }}</th>
+            <th *ngIf="selectedType==3">{{ 'ASSETS.TABLE.LATIN_NAME' | translate }}</th>
+            <th *ngIf="selectedType==3">{{ 'ASSETS.TABLE.LOCAL_NAME' | translate }}</th>
+            <th *ngIf="selectedType==3">{{ 'ASSETS.TABLE.COUNT' | translate }}</th>
+            <th *ngIf="selectedType==3">{{ 'ASSETS.TABLE.RECEIVED_DATE' | translate }}</th>
+            <th *ngIf="selectedType==3">{{ 'ASSETS.TABLE.ACTIVE' | translate }}</th>
+
+            <th *ngIf="selectedType==4">{{ 'ASSETS.TABLE.CODE' | translate }}</th>
+            <th *ngIf="selectedType==4">{{ 'ASSETS.TABLE.LATIN_NAME' | translate }}</th>
+            <th *ngIf="selectedType==4">{{ 'ASSETS.TABLE.LOCAL_NAME' | translate }}</th>
+            <th *ngIf="selectedType==4">{{ 'ASSETS.TABLE.RECEIVED_DATE' | translate }}</th>
+            <th *ngIf="selectedType==4">{{ 'ASSETS.TABLE.ACTIVE' | translate }}</th>
+            <th>{{ 'ASSETS.TABLE.ACTIONS' | translate }}</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of savedAssets">
+            <!-- Laptop -->
+            <td *ngIf="selectedType==1">{{ item.LaptopCode }}</td>
+            <td *ngIf="selectedType==1">{{ item.LaptopModel_LatinName }}</td>
+            <td *ngIf="selectedType==1">{{ item.LaptopModel_LocalName }}</td>
+            <td *ngIf="selectedType==1">{{ item.ReceivedDate | date:'yyyy-MM-dd' }}</td>
+            <td *ngIf="selectedType==1">{{ item.SerialNumber }}</td>
+            <td *ngIf="selectedType==1"><input type="checkbox" [checked]="item.IsActive"></td>
+
+            <!-- Charger -->
+            <td *ngIf="selectedType==2">{{ item.ChargerCode }}</td>
+            <td *ngIf="selectedType==2">{{ item.ChargerType_LatinName }}</td>
+            <td *ngIf="selectedType==2">{{ item.ChargerType_LocalName }}</td>
+            <td *ngIf="selectedType==2">{{ item.ReceivedDate | date:'yyyy-MM-dd' }}</td>
+            <td *ngIf="selectedType==2"><input type="checkbox" [checked]="item.IsActive"></td>
+
+            <!-- Power Strip -->
+            <td *ngIf="selectedType==3">{{ item.PowerStripCode }}</td>
+            <td *ngIf="selectedType==3">{{ item.PowerStripType_LatinName }}</td>
+            <td *ngIf="selectedType==3">{{ item.PowerStripType_LocalName }}</td>
+            <td *ngIf="selectedType==3">{{ item.PowerStrip_Count }}</td>
+            <td *ngIf="selectedType==3">{{ item.ReceivedDate | date:'yyyy-MM-dd' }}</td>
+            <td *ngIf="selectedType==3"><input type="checkbox" [checked]="item.IsActive"></td>
+
+            <!-- Headphone -->
+            <td *ngIf="selectedType==4">{{ item.HeadPhoneCode }}</td>
+            <td *ngIf="selectedType==4">{{ item.HeadphoneType_LatinName }}</td>
+            <td *ngIf="selectedType==4">{{ item.HeadphoneType_LocalName }}</td>
+            <td *ngIf="selectedType==4">{{ item.ReceivedDate | date:'yyyy-MM-dd' }}</td>
+            <td *ngIf="selectedType==4"><input type="checkbox" [checked]="item.IsActive"></td>
+
+            <td>
+              <button class="btn btn-sm btn-warning me-1" (click)="edit(item)">
+                <i class="fa fa-edit">{{ 'ASSETS.BUTTONS.EDIT' | translate }}</i>
+              </button>
+
+              <button class="btn btn-sm btn-danger" (click)="delete(item)">
+                <i class="fa fa-trash">{{ 'ASSETS.BUTTONS.DELETE' | translate }}</i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

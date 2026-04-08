@@ -1,0 +1,31 @@
+{
+  "ASSETS": {
+    "PAGE_TITLE": "يرجى اختيار الأصول",
+    "MANAGEMENT_TITLE": "إدارة الأصول",
+    "TYPE_SELECTION": {
+      "LAPTOP": "حاسوب محمول",
+      "CHARGER": "شاحن",
+      "POWER_STRIP": "موزع كهرباء",
+      "HEADPHONE": "سماعة"
+    },
+    "SELECTED_TYPE": "النوع المختار",
+    "TABLE": {
+      "CODE": "كود",
+      "LATIN_NAME": "الاسم باللاتيني",
+      "LOCAL_NAME": "الاسم المحلي",
+      "RECEIVED_DATE": "تاريخ الاستلام",
+      "SERIAL": "رقم التسلسلي",
+      "COUNT": "العدد",
+      "ACTIVE": "نشط",
+      "ACTIONS": "الإجراءات",
+      "NO_DATA": "لا توجد بيانات"
+    },
+    "BUTTONS": {
+      "ADD": "إضافة",
+      "SAVE": "حفظ",
+      "EDIT": "تعديل",
+      "DELETE": "حذف"
+    },
+    "SAVED_DATA": "البيانات المحفوظة"
+  }
+}
